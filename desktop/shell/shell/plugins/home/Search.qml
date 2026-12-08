@@ -494,7 +494,7 @@ Item {
             color: root.text
             font.family: Style.font.menuFamily
             font.pixelSize: Style.font.heading
-            onTextChanged: if (text !== root.query) root.setQuery(text)
+            onTextChanged: { caret.blinks = 0; if (text !== root.query) root.setQuery(text) }
           }
 
           // The caret, in the theme's accent, follows the text.
@@ -508,14 +508,15 @@ Item {
             width: Math.max(2, Style.space(2))
             height: Math.round(searchField.font.pixelSize * 1.25)
             color: Commons.Color.accent
-            SequentialAnimation on opacity {
-              running: caret.visible
-              loops: Animation.Infinite
-              alwaysRunToEnd: false
-              NumberAnimation { to: 1; duration: 0 }
-              PauseAnimation { duration: 530 }
-              NumberAnimation { to: 0; duration: 0 }
-              PauseAnimation { duration: 530 }
+            // Blinks for 10 s after it shows or the text changes, as GTK's does, then holds: each blink redraws.
+            property int blinks: 0
+            opacity: blinks % 2 ? 0 : 1
+            onVisibleChanged: blinks = 0
+            Timer {
+              interval: 530
+              repeat: true
+              running: caret.visible && caret.blinks < 20
+              onTriggered: caret.blinks++
             }
           }
 
