@@ -14,6 +14,11 @@ release is checked here and released on by hand.
 
 ## Unreleased
 
+- Swiping up on the home screen no longer prepares the search in the
+  background. Every upward drag opened the search's fullscreen window,
+  invisibly, and closed it again, with the memory and graphics work of a
+  window the size of the screen. Pulling down opens the search as before.
+
 - Updates and package installs right after a fresh install no longer fail
   with `signature from "OrchardLinux packages" is unknown trust`. The
   first-boot setup of the package keyring could still be running when the
